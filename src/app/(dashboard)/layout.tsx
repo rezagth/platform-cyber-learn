@@ -16,11 +16,11 @@ export default async function DashboardLayout({
   }
 
   return (
-    <SidebarProvider>
+    <SidebarProvider className="h-svh overflow-hidden">
       <Sidebar user={session.user} variant="inset" />
-      <SidebarInset>
+      <SidebarInset className="overflow-hidden">
         <Header />
-        <div className="flex-1 p-4 pt-0">
+        <div className="flex-1 overflow-y-auto p-4 pt-0">
             {children}
         </div>
       </SidebarInset>

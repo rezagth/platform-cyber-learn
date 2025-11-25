@@ -2735,11 +2735,14 @@ async function main() {
   const hashedPassword = await bcrypt.hash("password123", 10)
   await prisma.user.upsert({
     where: { email: "demo@example.com" },
-    update: {},
+    update: {
+      role: "ADMIN" // Make demo user admin for testing
+    },
     create: {
       email: "demo@example.com",
       name: "Demo User",
       password: hashedPassword,
+      role: "ADMIN",
       xp: 1250,
       level: 5,
       currentStreak: 3,
@@ -2747,18 +2750,17 @@ async function main() {
     }
   })
 
-  // Create Caca User if not exists (Fix for empty dashboard)
+  // Create Admin User
   await prisma.user.upsert({
-    where: { email: "caca@caca.com" },
+    where: { email: "admin@platform.com" },
     update: {},
     create: {
-      email: "caca@caca.com",
-      name: "caca",
+      email: "admin@platform.com",
+      name: "Platform Admin",
       password: hashedPassword,
-      xp: 100,
-      level: 1,
-      currentStreak: 1,
-      longestStreak: 1
+      role: "ADMIN",
+      xp: 9999,
+      level: 99,
     }
   })
   console.log('Users ready.')

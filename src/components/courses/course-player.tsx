@@ -16,7 +16,8 @@ import ReactMarkdown from "react-markdown"
 
 import { VideoPlayer } from "@/components/courses/video-player"
 import { LabEnvironment } from "@/components/courses/lab-environment"
-import { Video, Terminal as TerminalIcon, FileText } from "lucide-react"
+import { PhishingSimulator } from "@/components/courses/phishing-simulator"
+import { Video, Terminal as TerminalIcon, FileText, ShieldAlert } from "lucide-react"
 
 import { CommentsSection } from "@/components/courses/comments-section"
 
@@ -144,6 +145,8 @@ export default function CoursePlayer({ course, initialProgress, userId }: Course
                           <Video className="h-4 w-4" />
                         ) : lesson.type === 'LAB' ? (
                           <TerminalIcon className="h-4 w-4" />
+                        ) : lesson.type === 'SIMULATION' ? (
+                          <ShieldAlert className="h-4 w-4" />
                         ) : (
                           <FileText className="h-4 w-4" />
                         )}
@@ -198,6 +201,14 @@ export default function CoursePlayer({ course, initialProgress, userId }: Course
                   <LabEnvironment 
                     initialCommand={activeLesson.labUrl || ""}
                     onComplete={() => handleLessonComplete(100)}
+                  />
+                </div>
+              )}
+
+              {activeLesson?.type === 'SIMULATION' && (
+                <div className="mb-8">
+                  <PhishingSimulator 
+                    onComplete={(score) => handleLessonComplete(score)}
                   />
                 </div>
               )}

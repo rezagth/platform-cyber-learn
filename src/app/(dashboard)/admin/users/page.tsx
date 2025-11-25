@@ -11,7 +11,7 @@ export default async function AdminUsersPage() {
     where: { email: session?.user?.email || "" }
   })
 
-  if (currentUser?.role !== "ADMIN") {
+  if (currentUser?.role !== "ADMIN" && currentUser?.role !== "ORG_ADMIN") {
     // redirect("/dashboard") // Commented out for demo purposes if needed, but should be active
   }
 
@@ -27,6 +27,13 @@ export default async function AdminUsersPage() {
   // I'll order by name for now.
 
   const usersSorted = await prisma.user.findMany({
+    orderBy: { name: 'asc' },
+    include: {
+      organization: true
+    }
+  })
+
+  const organizations = await prisma.organization.findMany({
     orderBy: { name: 'asc' }
   })
 
@@ -37,7 +44,7 @@ export default async function AdminUsersPage() {
         <p className="text-muted-foreground">Gérer les accès et les rôles</p>
       </div>
       
-      <UsersTable users={usersSorted} />
+      <UsersTable users={usersSorted} organizations={organizations} />
     </div>
   )
 }

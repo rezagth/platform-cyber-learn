@@ -3,6 +3,7 @@ import { PrismaAdapter } from "@auth/prisma-adapter"
 import { prisma } from "@/lib/db"
 import Credentials from "next-auth/providers/credentials"
 import Google from "next-auth/providers/google"
+import AzureAD from "next-auth/providers/azure-ad"
 import bcrypt from "bcryptjs"
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
@@ -45,11 +46,45 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     strategy: "jwt"
   },
   callbacks: {
+    async jwt({ token, user, trigger, session }) {
+      if (user) {
+        token.role = (user as any).role
+        token.organizationId = (user as any).organizationId
+      }
+      
+      if (trigger === "update" && session) {
+        token = { ...token, ...session }
+      }
+      
+      return token
+    },
     async session({ session, token }) {
       if (token.sub && session.user) {
         session.user.id = token.sub
+        session.user.role = token.role as string
+        session.user.organizationId = token.organizationId as string | null | undefined
       }
       return session
+    }
+  },
+  events: {
+    async createUser({ user }) {
+      if (user.email) {
+        const domain = user.email.split('@')[1]
+        const org = await prisma.organization.findUnique({
+          where: { domain }
+        })
+
+        if (org) {
+          await prisma.user.update({
+            where: { id: user.id },
+            data: { 
+                organizationId: org.id,
+                role: 'USER'
+            }
+          })
+        }
+      }
     }
   },
   pages: {

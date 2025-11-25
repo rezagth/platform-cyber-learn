@@ -22,7 +22,8 @@ import {
   LogOut,
   ChevronRight,
   Trophy,
-  Lock
+  Lock,
+  Building2
 } from "lucide-react"
 import {
   Sidebar as ShadcnSidebar,
@@ -119,6 +120,10 @@ const data = {
           title: "Certifications",
           url: "/dashboard/profile",
         },
+        {
+          title: "Documents & Chartes",
+          url: "/dashboard/policies",
+        },
       ],
     },
     {
@@ -180,11 +185,83 @@ interface SidebarProps extends React.ComponentProps<typeof ShadcnSidebar> {
     name?: string | null
     email?: string | null
     image?: string | null
+    organizationId?: string | null
+    role?: string | null
   }
 }
 
 export function Sidebar({ user, ...props }: SidebarProps) {
   const pathname = usePathname()
+
+  const navMain = React.useMemo(() => {
+    // Create a shallow copy of the array, and shallow copy the items we want to modify
+    // We avoid JSON.parse(JSON.stringify) because it strips function components (icons)
+    let items = data.navMain.map(item => ({ ...item }));
+    
+    // Filter out Administration if not admin
+    if (user?.role !== 'ADMIN') {
+      items = items.filter(item => item.title !== "Administration");
+    }
+
+    // Remove "Historique" and "Favoris" from "Plateforme"
+    const platformItemIndex = items.findIndex(item => item.title === "Plateforme");
+    if (platformItemIndex !== -1) {
+        const platformItem = { ...items[platformItemIndex] };
+        if (platformItem.items) {
+             platformItem.items = platformItem.items.filter(subItem => 
+                subItem.title !== "Historique" && subItem.title !== "Favoris"
+            );
+        }
+        items[platformItemIndex] = platformItem;
+    }
+
+    // Remove "Mes cours" from "Formations"
+    const formationItemIndex = items.findIndex(item => item.title === "Formations");
+    if (formationItemIndex !== -1) {
+        const formationItem = { ...items[formationItemIndex] };
+        if (formationItem.items) {
+            formationItem.items = formationItem.items.filter(subItem => 
+                subItem.title !== "Mes cours"
+            );
+
+            // Hide "Documents & Chartes" if not in org
+            if (!user?.organizationId) {
+                formationItem.items = formationItem.items.filter(subItem => 
+                    subItem.title !== "Documents & Chartes"
+                );
+            }
+        }
+        items[formationItemIndex] = formationItem;
+    }
+    
+    if (user?.organizationId) {
+      items.splice(1, 0, {
+        title: "Entreprise",
+        url: "/dashboard/org",
+        icon: Building2,
+        isActive: pathname.startsWith("/dashboard/org"),
+        items: [
+          {
+            title: "Vue d'ensemble",
+            url: "/dashboard/org",
+          },
+          {
+            title: "Équipes",
+            url: "/dashboard/org/teams",
+          },
+          {
+            title: "Utilisateurs",
+            url: "/dashboard/org/users",
+          },
+          {
+            title: "Politiques",
+            url: "/dashboard/org/policies",
+          },
+        ],
+      })
+    }
+    return items
+  }, [user?.organizationId, user?.role, pathname])
 
   return (
     <ShadcnSidebar collapsible="icon" {...props}>
@@ -209,7 +286,7 @@ export function Sidebar({ user, ...props }: SidebarProps) {
         <SidebarGroup>
           <SidebarGroupLabel>Platform</SidebarGroupLabel>
           <SidebarMenu>
-            {data.navMain.map((item) => (
+            {navMain.map((item) => (
               <Collapsible
                 key={item.title}
                 asChild

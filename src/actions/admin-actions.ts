@@ -50,6 +50,34 @@ export async function deleteUser(userId: string) {
   }
 }
 
+export async function assignUserToOrganization(userId: string, organizationId: string | null) {
+  console.log("assignUserToOrganization called", { userId, organizationId })
+  const session = await auth()
+  const currentUser = await prisma.user.findUnique({
+    where: { email: session?.user?.email || "" }
+  })
+
+  if (currentUser?.role !== "ADMIN" && currentUser?.role !== "ORG_ADMIN") {
+    console.log("Unauthorized access attempt", currentUser)
+    return { success: false, error: "Unauthorized" }
+  }
+
+  try {
+    await prisma.user.update({
+      where: { id: userId },
+      data: { 
+        organizationId: organizationId,
+        teamId: null // Reset team when changing org
+      }
+    })
+    revalidatePath("/admin/users")
+    return { success: true }
+  } catch (error) {
+    console.error("Error assigning user to org:", error)
+    return { success: false, error: "Failed to update user organization" }
+  }
+}
+
 // --- Course Management ---
 
 export async function createCourse(data: { title: string; slug: string; description: string; price: number; isPro: boolean }) {

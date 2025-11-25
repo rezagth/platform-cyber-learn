@@ -46,6 +46,75 @@ model VerificationToken {
   @@unique([identifier, token])
 }
 
+// --- Organization & Teams (B2B) ---
+
+model Organization {
+  id          String   @id @default(cuid())
+  name        String
+  domain      String?  @unique // For auto-joining users with this email domain
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users       User[]
+  teams       Team[]
+  policies    Policy[]
+  invites     OrganizationInvite[]
+}
+
+model Team {
+  id             String       @id @default(cuid())
+  name           String
+  organizationId String
+  
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  users          User[]
+  
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model OrganizationInvite {
+  id             String       @id @default(cuid())
+  email          String
+  token          String       @unique
+  role           String       @default("USER")
+  organizationId String
+  expires        DateTime
+  createdAt      DateTime     @default(now())
+  
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([email, organizationId])
+}
+
+model Policy {
+  id             String       @id @default(cuid())
+  title          String
+  content        String       // Markdown or URL to PDF
+  version        String       @default("1.0")
+  isActive       Boolean      @default(true)
+  organizationId String
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  signatures     UserPolicy[]
+
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model UserPolicy {
+  id        String   @id @default(cuid())
+  userId    String
+  policyId  String
+  signedAt  DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  policy    Policy   @relation(fields: [policyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, policyId])
+}
+
 // --- User & Gamification ---
 
 model User {
@@ -56,6 +125,13 @@ model User {
   image         String?
   password      String?   // For credentials auth
   
+  // B2B Fields
+  organizationId String?
+  teamId         String?
+  
+  organization   Organization? @relation(fields: [organizationId], references: [id])
+  team           Team?         @relation(fields: [teamId], references: [id])
+
   // Gamification Stats
   xp            Int       @default(0)
   level         Int       @default(1)
@@ -78,6 +154,7 @@ model User {
   achievements  UserBadge[]
   xpHistory     XpTransaction[]
   comments      Comment[]
+  policySignatures UserPolicy[]
 }
 
 model XpTransaction {
