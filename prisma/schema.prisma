@@ -1,0 +1,230 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// --- NextAuth Models ---
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// --- User & Gamification ---
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  password      String?   // For credentials auth
+  
+  // Gamification Stats
+  xp            Int       @default(0)
+  level         Int       @default(1)
+  currentStreak Int       @default(0)
+  longestStreak Int       @default(0)
+  lastActiveAt  DateTime  @default(now())
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @default(now()) @updatedAt
+  
+  // Roles & Permissions
+  role          String    @default("USER") // "ADMIN", "USER"
+  isPro         Boolean   @default(false)
+  stripeCustomerId String? // For payments
+
+  accounts      Account[]
+  sessions      Session[]
+  
+  // Relations
+  progress      UserProgress[]
+  achievements  UserBadge[]
+  xpHistory     XpTransaction[]
+  comments      Comment[]
+}
+
+model XpTransaction {
+  id        String   @id @default(cuid())
+  userId    String
+  amount    Int
+  source    String   // "LESSON_COMPLETE", "QUIZ_PERFECT", "DAILY_STREAK", "BADGE_EARNED"
+  details   String?  // Optional JSON details
+  createdAt DateTime @default(now())
+  
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Badge {
+  id          String      @id @default(cuid())
+  name        String
+  description String
+  iconUrl     String
+  criteria    String      // JSON or string key defining how to earn it
+  users       UserBadge[]
+}
+
+model UserBadge {
+  id        String   @id @default(cuid())
+  userId    String
+  badgeId   String
+  earnedAt  DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badge     Badge    @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, badgeId])
+}
+
+// --- Course Content ---
+
+model Course {
+  id          String    @id @default(cuid())
+  title       String
+  description String?
+  slug        String    @unique // for pretty URLs
+  imageUrl    String?
+  published   Boolean   @default(false)
+  
+  // Metadata for filtering & sales
+  category    String    @default("General")
+  price       Float     @default(0)
+  isPro       Boolean   @default(false)
+
+  chapters    Chapter[]
+  
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Chapter {
+  id          String    @id @default(cuid())
+  title       String
+  description String?
+  courseId    String
+  position    Int       // To order chapters
+  
+  course      Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessons     Lesson[]
+}
+
+model Lesson {
+  id          String    @id @default(cuid())
+  title       String
+  chapterId   String
+  position    Int
+  
+  // Content
+  type        String     @default("TEXT") // TEXT, VIDEO, INTERACTIVE
+  content     String?    // Markdown content
+  videoUrl    String?
+  labUrl      String?    // URL to interactive lab
+  isFree      Boolean    @default(false) // Preview allowed
+  xpReward    Int        @default(50)
+  
+  chapter     Chapter    @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  quiz        Quiz?      // Optional: A lesson might end with a quiz
+  
+  userProgress UserProgress[]
+  comments    Comment[]
+}
+
+// --- Social & Community ---
+
+model Comment {
+  id        String   @id @default(cuid())
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  userId    String
+  lessonId  String
+  
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson    Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+}
+
+// --- Quizzes ---
+
+model Quiz {
+  id        String     @id @default(cuid())
+  lessonId  String     @unique
+  title     String
+  minScore  Int        @default(70) // Minimum score percentage to pass
+  xpReward  Int        @default(50) // Bonus XP for passing the quiz
+  
+  lesson    Lesson     @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  questions Question[]
+}
+
+model Question {
+  id        String   @id @default(cuid())
+  quizId    String
+  text      String
+  
+  quiz      Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  options   Option[]
+}
+
+model Option {
+  id         String   @id @default(cuid())
+  questionId String
+  text       String
+  isCorrect  Boolean  @default(false)
+  
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+}
+
+// --- Progress Tracking ---
+
+model UserProgress {
+  id          String   @id @default(cuid())
+  userId      String
+  lessonId    String
+  
+  isCompleted Boolean  @default(false)
+  quizScore   Int?     // If the lesson had a quiz
+  
+  completedAt DateTime @default(now())
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson      Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+}
