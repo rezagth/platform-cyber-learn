@@ -77,8 +77,8 @@ export function CurriculumEditor({ courseId, chapters }: CurriculumEditorProps) 
 
       {isAddingChapter && (
         <div className="flex gap-2 items-center p-4 border rounded-lg bg-muted/50">
-          <Input 
-            placeholder="Titre du chapitre" 
+          <Input
+            placeholder="Titre du chapitre"
             value={newChapterTitle}
             onChange={(e) => setNewChapterTitle(e.target.value)}
             autoFocus
@@ -88,7 +88,7 @@ export function CurriculumEditor({ courseId, chapters }: CurriculumEditorProps) 
         </div>
       )}
 
-      <Accordion type="multiple" className="w-full space-y-4">
+      <Accordion multiple className="w-full space-y-4">
         {chapters.map((chapter) => (
           <AccordionItem key={chapter.id} value={chapter.id} className="border rounded-lg px-4">
             <AccordionTrigger className="hover:no-underline">
@@ -107,11 +107,11 @@ export function CurriculumEditor({ courseId, chapters }: CurriculumEditorProps) 
                   <Button variant="ghost" size="sm" className="ml-auto h-6 text-xs">Modifier</Button>
                 </div>
               ))}
-              
+
               {addingLessonTo === chapter.id ? (
                 <div className="flex gap-2 items-center ml-6 mt-2">
-                  <Input 
-                    placeholder="Titre de la leçon" 
+                  <Input
+                    placeholder="Titre de la leçon"
                     value={newLessonTitle}
                     onChange={(e) => setNewLessonTitle(e.target.value)}
                     autoFocus
@@ -121,9 +121,9 @@ export function CurriculumEditor({ courseId, chapters }: CurriculumEditorProps) 
                   <Button onClick={() => setAddingLessonTo(null)} variant="ghost" size="sm" className="h-8">Annuler</Button>
                 </div>
               ) : (
-                <Button 
-                  variant="ghost" 
-                  size="sm" 
+                <Button
+                  variant="ghost"
+                  size="sm"
                   className="ml-6 mt-2 text-muted-foreground hover:text-primary"
                   onClick={() => setAddingLessonTo(chapter.id)}
                 >

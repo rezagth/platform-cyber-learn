@@ -1,0 +1,47 @@
+﻿
+> platform-cyber@0.1.0 build
+> next build
+
+node.exe : [baseline-browser-mapping] The data in this module is 
+over two months old.  To ensure accurate Baseline data, please 
+update: `npm i baseline-browser-mapping@latest -D`
+Au caractère C:\Program Files\nodejs\npm.ps1:29 : 3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([baseline-brows...ping 
+   @latest -D`:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   Ôû▓ Next.js 16.0.3 (Turbopack)
+   - Environments: .env
+
+   Creating an optimized production build ...
+[baseline-browser-mapping] The data in this module is over two 
+months old.  To ensure accurate Baseline data, please update: `npm 
+i baseline-browser-mapping@latest -D`
+ Ô£ô Compiled successfully in 8.3s
+   Running TypeScript ...
+Failed to compile.
+
+./src/components/admin/curriculum-editor.tsx:91:18
+Type error: Type '{ children: Element[]; type: string; className: 
+string; }' is not assignable to type 'IntrinsicAttributes & 
+AccordionRootProps'.
+  Property 'type' does not exist on type 'IntrinsicAttributes & 
+AccordionRootProps'.
+
+[0m [90m 89 |[39m       )}
+ [90m 90 |[39m
+[31m[1m>[22m[39m[90m 91 |[39m       
+[33m<[39m[33mAccordion[39m type[33m=[39m[32m"multiple"[39m 
+className[33m=[39m[32m"w-full space-y-4"[39m[33m>[39m
+ [90m    |[39m                  [31m[1m^[22m[39m
+ [90m 92 |[39m         {chapters[33m.[39mmap((chapter) 
+[33m=>[39m (
+ [90m 93 |[39m           [33m<[39m[33mAccordionItem[39m 
+key[33m=[39m{chapter[33m.[39mid} 
+value[33m=[39m{chapter[33m.[39mid} 
+className[33m=[39m[32m"border rounded-lg px-4"[39m[33m>[39m
+ [90m 94 |[39m             [33m<[39m[33mAccordionTrigger[39m 
+className[33m=[39m[32m"hover:no-underline"[39m[33m>[39m[0m
+Next.js build worker exited with code: 1 and signal: null

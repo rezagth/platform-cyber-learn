@@ -52,12 +52,14 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
     select: { id: true }
   })
 
+  if (!user) return notFound()
+
   const progress = await prisma.userProgress.findMany({
     where: {
-      userId: user?.id,
+      userId: user.id,
       lesson: { chapter: { courseId: course.id } }
     }
   })
 
-  return <CoursePlayer course={course} initialProgress={progress} userId={user?.id!} />
+  return <CoursePlayer course={course} initialProgress={progress} userId={user.id} />
 }

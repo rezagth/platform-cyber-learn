@@ -36,7 +36,7 @@ export async function registerUser(data: z.infer<typeof RegisterSchema>) {
       password: hashedPassword,
       xp: 0,
       level: 1,
-      streak: 0
+      currentStreak: 0
     }
   })
 

@@ -2768,11 +2768,11 @@ async function main() {
   // Create Badges
   await prisma.badge.createMany({
     data: [
-      { name: "Cyber Initié", description: "Complétez votre première formation.", iconUrl: "badge-initie", criteria: "course_1" },
-      { name: "Expert Mots de Passe", description: "Obtenez 100% au quiz Mots de Passe.", iconUrl: "badge-password", criteria: "PERFECT_SCORE" },
-      { name: "Défenseur Phishing", description: "Terminez le module Phishing.", iconUrl: "badge-phishing", criteria: "course_phishing" },
-      { name: "Série de 3 jours", description: "Connectez-vous 3 jours de suite.", iconUrl: "badge-streak-3", criteria: "STREAK_3" },
-      { name: "Série de 7 jours", description: "Connectez-vous 7 jours de suite.", iconUrl: "badge-streak-7", criteria: "STREAK_7" }
+      { name: "Cyber Initié", description: "Complétez votre première formation.", icon: "badge-initie", criteria: "course_1" },
+      { name: "Expert Mots de Passe", description: "Obtenez 100% au quiz Mots de Passe.", icon: "badge-password", criteria: "PERFECT_SCORE" },
+      { name: "Défenseur Phishing", description: "Terminez le module Phishing.", icon: "badge-phishing", criteria: "course_phishing" },
+      { name: "Série de 3 jours", description: "Connectez-vous 3 jours de suite.", icon: "badge-streak-3", criteria: "STREAK_3" },
+      { name: "Série de 7 jours", description: "Connectez-vous 7 jours de suite.", icon: "badge-streak-7", criteria: "STREAK_7" }
     ]
   })
 

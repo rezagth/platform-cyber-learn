@@ -1,0 +1,45 @@
+﻿
+> platform-cyber@0.1.0 build
+> next build
+
+node.exe : [baseline-browser-mapping] The data in this module is 
+over two months old.  To ensure accurate Baseline data, please 
+update: `npm i baseline-browser-mapping@latest -D`
+Au caractère C:\Program Files\nodejs\npm.ps1:29 : 3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([baseline-brows...ping 
+   @latest -D`:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   Ôû▓ Next.js 16.0.3 (Turbopack)
+   - Environments: .env
+
+   Creating an optimized production build ...
+[baseline-browser-mapping] The data in this module is over two 
+months old.  To ensure accurate Baseline data, please update: `npm 
+i baseline-browser-mapping@latest -D`
+ Ô£ô Compiled successfully in 10.3s
+   Running TypeScript ...
+Failed to compile.
+
+./src/actions/policy-actions.ts:15:41
+Type error: This comparison appears to be unintentional because the 
+types 'UserRole' and '"ORG_ADMIN"' have no overlap.
+
+[0m [90m 13 |[39m [36mexport[39m [36masync[39m 
+[36mfunction[39m createPolicy(formData[33m:[39m 
+[33mFormData[39m) {
+ [90m 14 |[39m   [36mconst[39m session [33m=[39m 
+[36mawait[39m auth()
+[31m[1m>[22m[39m[90m 15 |[39m   [36mif[39m ([33m![39msessi
+on[33m?[39m[33m.[39muser[33m?[39m[33m.[39morganizationId 
+[33m||[39m session[33m.[39muser[33m.[39mrole [33m!==[39m 
+[32m'ORG_ADMIN'[39m) {
+ [90m    |[39m                                         
+[31m[1m^[22m[39m
+ [90m 16 |[39m     [36mreturn[39m { error[33m:[39m 
+[32m"Unauthorized"[39m }
+ [90m 17 |[39m   }
+ [90m 18 |[39m[0m
+Next.js build worker exited with code: 1 and signal: null

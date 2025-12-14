@@ -22,7 +22,7 @@ export default async function OrgDashboardPage() {
       },
       policies: {
         include: {
-          signatures: true
+          userPolicies: true
         }
       }
     }
@@ -35,7 +35,7 @@ export default async function OrgDashboardPage() {
   
   // Calculate Policy Compliance
   const totalSignaturesRequired = org.policies.length * userCount
-  const totalSignatures = org.policies.reduce((acc, policy) => acc + policy.signatures.length, 0)
+  const totalSignatures = org.policies.reduce((acc, policy) => acc + policy.userPolicies.length, 0)
   const complianceRate = totalSignaturesRequired > 0 ? Math.round((totalSignatures / totalSignaturesRequired) * 100) : 100
 
   // Calculate Team Leaderboard (Avg XP)

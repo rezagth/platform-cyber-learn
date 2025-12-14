@@ -36,88 +36,48 @@ const data = {
   },
   navMain: [
     {
-      title: "Playground",
-      url: "#",
-      icon: SquareTerminal,
+      title: "Dashboard",
+      url: "/dashboard",
+      icon: PieChart,
       isActive: true,
       items: [
-        {
-          title: "History",
-          url: "#",
-        },
-        {
-          title: "Starred",
-          url: "#",
-        },
-        {
-          title: "Settings",
-          url: "#",
-        },
+        { title: "Cours", url: "/dashboard/courses" },
+        { title: "Profil", url: "/dashboard/profile" },
+        { title: "Organisation", url: "/dashboard/org" },
       ],
     },
     {
-      title: "Models",
-      url: "#",
+      title: "IA",
+      url: "/ai",
       icon: Bot,
       items: [
-        {
-          title: "Genesis",
-          url: "#",
-        },
-        {
-          title: "Explorer",
-          url: "#",
-        },
-        {
-          title: "Quantum",
-          url: "#",
-        },
+        { title: "Assistant IA", url: "/ai" },
       ],
     },
     {
-      title: "Documentation",
-      url: "#",
-      icon: BookOpen,
+      title: "Chat",
+      url: "/chat",
+      icon: Send,
       items: [
-        {
-          title: "Introduction",
-          url: "#",
-        },
-        {
-          title: "Get Started",
-          url: "#",
-        },
-        {
-          title: "Tutorials",
-          url: "#",
-        },
-        {
-          title: "Changelog",
-          url: "#",
-        },
+        { title: "Messages", url: "/chat" },
       ],
     },
     {
-      title: "Settings",
-      url: "#",
+      title: "Terminal",
+      url: "/terminal",
+      icon: SquareTerminal,
+      items: [
+        { title: "Labs", url: "/terminal" },
+      ],
+    },
+    {
+      title: "Administration",
+      url: "/admin",
       icon: Settings2,
       items: [
-        {
-          title: "General",
-          url: "#",
-        },
-        {
-          title: "Team",
-          url: "#",
-        },
-        {
-          title: "Billing",
-          url: "#",
-        },
-        {
-          title: "Limits",
-          url: "#",
-        },
+        { title: "Cours", url: "/admin/courses" },
+        { title: "Organisations", url: "/admin/organizations" },
+        { title: "Utilisateurs", url: "/admin/users" },
       ],
     },
   ],

@@ -26,7 +26,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { searchContent } from "@/actions/search-actions"
 import { useRouter } from "next/navigation"
-import { useDebounce } from "@/lib/hooks/use-debounce" // I'll need to create this hook or implement debounce manually
+
 
 export function SearchCommand() {
   const [open, setOpen] = React.useState(false)
@@ -53,12 +53,12 @@ export function SearchCommand() {
     const search = async () => {
       if (query.length >= 2) {
         const data = await searchContent(query)
-        setResults(data)
+        setResults(data as any)
       } else {
         setResults({ courses: [], lessons: [] })
       }
     }
-    
+
     const timeoutId = setTimeout(search, 300)
     return () => clearTimeout(timeoutId)
   }, [query])
@@ -85,7 +85,7 @@ export function SearchCommand() {
         <CommandInput placeholder="Rechercher un cours, une leçon..." value={query} onValueChange={setQuery} />
         <CommandList>
           <CommandEmpty>Aucun résultat trouvé.</CommandEmpty>
-          
+
           {results.courses.length > 0 && (
             <CommandGroup heading="Cours">
               {results.courses.map((course) => (

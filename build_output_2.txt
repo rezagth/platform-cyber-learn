@@ -1,0 +1,55 @@
+﻿
+> platform-cyber@0.1.0 build
+> next build
+
+node.exe : [baseline-browser-mapping] The data in this module is 
+over two months old.  To ensure accurate Baseline data, please 
+update: `npm i baseline-browser-mapping@latest -D`
+Au caractère C:\Program Files\nodejs\npm.ps1:29 : 3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([baseline-brows...ping 
+   @latest -D`:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   Ôû▓ Next.js 16.0.3 (Turbopack)
+   - Environments: .env
+
+   Creating an optimized production build ...
+[baseline-browser-mapping] The data in this module is over two 
+months old.  To ensure accurate Baseline data, please update: `npm 
+i baseline-browser-mapping@latest -D`
+ Ô£ô Compiled successfully in 6.9s
+   Running TypeScript ...
+Failed to compile.
+
+./prisma/seed.ts:2771:83
+Type error: Object literal may only specify known properties, and 
+'iconUrl' does not exist in type 'BadgeCreateManyInput'.
+
+[0m [90m 2769 |[39m   [36mawait[39m 
+prisma[33m.[39mbadge[33m.[39mcreateMany({
+ [90m 2770 |[39m     data[33m:[39m [
+[31m[1m>[22m[39m[90m 2771 |[39m       { name[33m:[39m 
+[32m"Cyber Initi├®"[39m[33m,[39m description[33m:[39m 
+[32m"Compl├®tez votre premi├¿re formation."[39m[33m,[39m 
+iconUrl[33m:[39m [32m"badge-initie"[39m[33m,[39m 
+criteria[33m:[39m [32m"course_1"[39m }[33m,[39m
+ [90m      |[39m                                                  
+                                 [31m[1m^[22m[39m
+ [90m 2772 |[39m       { name[33m:[39m [32m"Expert Mots de 
+Passe"[39m[33m,[39m description[33m:[39m [32m"Obtenez 100% au 
+quiz Mots de Passe."[39m[33m,[39m iconUrl[33m:[39m 
+[32m"badge-password"[39m[33m,[39m criteria[33m:[39m 
+[32m"PERFECT_SCORE"[39m }[33m,[39m
+ [90m 2773 |[39m       { name[33m:[39m [32m"D├®fenseur 
+Phishing"[39m[33m,[39m description[33m:[39m [32m"Terminez le 
+module Phishing."[39m[33m,[39m iconUrl[33m:[39m 
+[32m"badge-phishing"[39m[33m,[39m criteria[33m:[39m 
+[32m"course_phishing"[39m }[33m,[39m
+ [90m 2774 |[39m       { name[33m:[39m [32m"S├®rie de 3 
+jours"[39m[33m,[39m description[33m:[39m [32m"Connectez-vous 
+3 jours de suite."[39m[33m,[39m iconUrl[33m:[39m 
+[32m"badge-streak-3"[39m[33m,[39m criteria[33m:[39m 
+[32m"STREAK_3"[39m }[33m,[39m[0m
+Next.js build worker exited with code: 1 and signal: null

@@ -16,14 +16,14 @@ import { FileText } from "lucide-react"
 export default async function PoliciesAdminPage() {
   const session = await auth()
   const orgId = session?.user?.organizationId
-  
+
   if (!orgId) return null
 
   const policies = await prisma.policy.findMany({
     where: { organizationId: orgId },
     include: {
       _count: {
-        select: { signatures: true }
+        select: { userPolicies: true }
       }
     }
   })
@@ -64,14 +64,14 @@ export default async function PoliciesAdminPage() {
                   <TableCell>{policy.version}</TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
-                        <span className="font-medium">{Math.round((policy._count.signatures / totalUsers) * 100)}%</span>
-                        <span className="text-xs text-muted-foreground">({policy._count.signatures}/{totalUsers})</span>
+                      <span className="font-medium">{Math.round((policy._count.userPolicies / totalUsers) * 100)}%</span>
+                      <span className="text-xs text-muted-foreground">({policy._count.userPolicies}/{totalUsers})</span>
                     </div>
                   </TableCell>
                   <TableCell>{policy.createdAt.toLocaleDateString()}</TableCell>
                   <TableCell className="text-right">
                     <Badge variant={policy.isActive ? "default" : "secondary"}>
-                        {policy.isActive ? "Actif" : "Archivé"}
+                      {policy.isActive ? "Actif" : "Archivé"}
                     </Badge>
                   </TableCell>
                 </TableRow>

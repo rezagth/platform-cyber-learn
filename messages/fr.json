@@ -1,0 +1,12 @@
+{
+    "HomePage": {
+        "title": "Bienvenue à la Cyber Academy",
+        "subtitle": "Maîtrisez la cybersécurité avec des missions interactives"
+    },
+    "Nav": {
+        "dashboard": "Tableau de bord",
+        "courses": "Cours",
+        "terminal": "Terminal",
+        "ai": "Tuteur IA"
+    }
+}

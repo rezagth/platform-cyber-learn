@@ -75,9 +75,9 @@ export function LabEnvironment({ initialCommand = "", validationRegex, onComplet
           <span>Terminal</span>
         </div>
         <div className="flex items-center gap-2">
-          <Button 
-            variant="ghost" 
-            size="sm" 
+          <Button
+            variant="ghost"
+            size="sm"
             className="h-6 w-6 p-0 text-gray-400 hover:text-white"
             onClick={() => setHistory([])}
           >
@@ -87,8 +87,8 @@ export function LabEnvironment({ initialCommand = "", validationRegex, onComplet
       </div>
 
       {/* Terminal Output */}
-      <ScrollArea className="flex-1 p-4" ref={scrollRef}>
-        <div className="space-y-2">
+      <ScrollArea className="flex-1 p-4">
+        <div className="space-y-2" ref={scrollRef}>
           {history.map((entry, i) => (
             <div key={i} className={`${entry.type === 'input' ? 'text-green-400' : 'text-gray-300'}`}>
               {entry.type === 'input' && <span className="mr-2">$</span>}
@@ -103,7 +103,7 @@ export function LabEnvironment({ initialCommand = "", validationRegex, onComplet
 
       {/* Input Area */}
       <div className="p-2 bg-gray-900 border-t border-gray-800">
-        <form 
+        <form
           onSubmit={(e) => {
             e.preventDefault()
             if (input.trim()) handleCommand(input)

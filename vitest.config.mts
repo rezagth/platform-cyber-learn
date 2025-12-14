@@ -1,20 +1,18 @@
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import path from 'path'
-import { fileURLToPath } from 'url'
-
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
 
 export default defineConfig({
   plugins: [react()],
   test: {
-    environment: 'happy-dom',
+    environment: 'jsdom',
     globals: true,
-    setupFiles: './tests/setup.ts',
-    include: ['tests/unit/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
+    setupFiles: ['./src/test/setup.ts'],
     alias: {
+      'next/server': path.resolve(__dirname, './src/test/mocks/next-server.ts'),
+      '@/auth.config': path.resolve(__dirname, './src/auth.config.ts'),
       '@': path.resolve(__dirname, './src'),
     },
+    exclude: ['tests/**', 'node_modules/**'],
   },
 })

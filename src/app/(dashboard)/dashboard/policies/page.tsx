@@ -35,14 +35,14 @@ export default async function UserPoliciesPage() {
         isActive: true
     },
     include: {
-        signatures: {
+        userPolicies: {
             where: { userId }
         }
     }
   })
 
-  const pendingPolicies = policies.filter(p => p.signatures.length === 0)
-  const signedPolicies = policies.filter(p => p.signatures.length > 0)
+  const pendingPolicies = policies.filter(p => p.userPolicies.length === 0)
+  const signedPolicies = policies.filter(p => p.userPolicies.length > 0)
 
   return (
     <div className="space-y-8">
@@ -87,7 +87,7 @@ export default async function UserPoliciesPage() {
                             <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">Signé</Badge>
                         </div>
                         <CardDescription>
-                            Le {policy.signatures[0].signedAt.toLocaleDateString()}
+                            Le {policy.userPolicies[0].signedAt.toLocaleDateString()}
                         </CardDescription>
                     </CardHeader>
                 </Card>

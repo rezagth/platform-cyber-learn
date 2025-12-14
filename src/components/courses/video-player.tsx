@@ -42,11 +42,12 @@ export function VideoPlayer({ url, poster, onComplete }: VideoPlayerProps) {
     }
   }
 
-  const handleSeek = (value: number[]) => {
+  const handleSeek = (value: number | readonly number[]) => {
+    const val = typeof value === 'number' ? value : value[0];
     if (videoRef.current) {
       const duration = videoRef.current.duration
-      videoRef.current.currentTime = (value[0] / 100) * duration
-      setProgress(value[0])
+      videoRef.current.currentTime = (val / 100) * duration
+      setProgress(val)
     }
   }
 
@@ -105,9 +106,10 @@ export function VideoPlayer({ url, poster, onComplete }: VideoPlayerProps) {
                     value={[isMuted ? 0 : volume * 100]}
                     max={100}
                     onValueChange={(val) => {
-                      setVolume(val[0] / 100)
-                      if (videoRef.current) videoRef.current.volume = val[0] / 100
-                      setIsMuted(val[0] === 0)
+                      const v = typeof val === 'number' ? val : val[0];
+                      setVolume(v / 100)
+                      if (videoRef.current) videoRef.current.volume = v / 100
+                      setIsMuted(v === 0)
                     }}
                     className="w-24"
                   />

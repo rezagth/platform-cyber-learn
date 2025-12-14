@@ -1,6 +1,6 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -43,11 +43,9 @@ export function InviteUserDialog() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button>
+      <DialogTrigger className={buttonVariants()}>
           <Mail className="mr-2 h-4 w-4" />
           Inviter des collaborateurs
-        </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
@@ -77,7 +75,7 @@ export function InviteUserDialog() {
               </Label>
               <Select name="role" defaultValue="USER">
                 <SelectTrigger className="col-span-3">
-                  <SelectValue placeholder="Sélectionner un rôle" />
+                  <SelectValue>Sélectionner un rôle</SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="USER">Utilisateur</SelectItem>

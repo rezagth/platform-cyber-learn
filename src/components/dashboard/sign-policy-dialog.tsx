@@ -1,6 +1,6 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -43,11 +43,9 @@ export function SignPolicyDialog({ policy }: { policy: Policy }) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button>
+      <DialogTrigger className={buttonVariants()}>
           <FileText className="mr-2 h-4 w-4" />
           Lire et Signer
-        </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[800px] h-[80vh] flex flex-col">
         <DialogHeader>
